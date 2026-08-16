@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMESGEORGE ADS EXPERT — Telegram Ads Approval & Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A111F;
+    --panel:#0F1830;
+    --panel-2:#152140;
+    --line:#22304F;
+    --blue:#2AABE2;
+    --blue-dim:#1C7CA3;
+    --green:#34D399;
+    --amber:#F0B429;
+    --red:#F0596B;
+    --text:#EAF0F7;
+    --muted:#8A9AB5;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.12;
+    pointer-events:none;
+    z-index:0;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--blue);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px; border-radius:50%;
+    background:var(--blue);
+    box-shadow:0 0 0 4px rgba(42,171,226,0.18);
+  }
+  h1,h2,h3{font-family:var(--display); font-weight:700; letter-spacing:-0.01em;}
+  .muted{color:var(--muted);}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,17,31,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:1120px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--display); font-weight:700; font-size:17px;
+    display:flex; align-items:center; gap:10px;
+    letter-spacing:-0.01em;
+  }
+  .logo .mark{
+    width:30px; height:30px; border-radius:8px;
+    background:linear-gradient(135deg, var(--blue), var(--blue-dim));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-weight:600; font-size:13px; color:#04121C;
+  }
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--muted);}
+  .navlinks a:hover{color:var(--text);}
+  .navcta{
+    font-family:var(--mono); font-size:13px;
+    background:var(--blue); color:#04121C;
+    padding:9px 16px; border-radius:6px; font-weight:600;
+  }
+  @media(max-width:760px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{padding:88px 0 64px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  @media(max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{font-size:44px; line-height:1.12; margin-bottom:20px;}
+  .hero h1 .hl{color:var(--blue);}
+  .hero p.lead{font-size:17px; color:var(--muted); max-width:480px; margin-bottom:32px;}
+  .btnrow{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--body); font-weight:600; font-size:14.5px;
+    padding:13px 22px; border-radius:7px; display:inline-block;
+  }
+  .btn-primary{background:var(--blue); color:#04121C;}
+  .btn-primary:hover{background:#3fbcef;}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--blue);}
+
+  /* TERMINAL / SIGNATURE ELEMENT */
+  .terminal{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-head{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px; border-bottom:1px solid var(--line);
+    background:var(--panel-2);
+  }
+  .dot{width:9px; height:9px; border-radius:50%;}
+  .dot.r{background:#F0596B55; border:1px solid var(--red);}
+  .dot.y{background:#F0B42955; border:1px solid var(--amber);}
+  .dot.g{background:#34D39955; border:1px solid var(--green);}
+  .terminal-title{
+    font-family:var(--mono); font-size:12px; color:var(--muted); margin-left:6px;
+  }
+  .terminal-body{padding:20px; font-family:var(--mono); font-size:13px;}
+  .log-line{display:flex; gap:10px; padding:6px 0; align-items:baseline; opacity:0; animation:fadein 0.5s forwards;}
+  .log-line .ts{color:var(--muted); flex-shrink:0;}
+  .tag{
+    font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px;
+    letter-spacing:0.03em;
+  }
+  .tag.review{background:#F0B42922; color:var(--amber);}
+  .tag.rejected{background:#F0596B22; color:var(--red);}
+  .tag.fixed{background:#2AABE222; color:var(--blue);}
+  .tag.approved{background:#34D39922; color:var(--green);}
+  @keyframes fadein{ to{opacity:1;} }
+  .log-line:nth-child(1){animation-delay:0.1s;}
+  .log-line:nth-child(2){animation-delay:0.5s;}
+  .log-line:nth-child(3){animation-delay:0.9s;}
+  .log-line:nth-child(4){animation-delay:1.3s;}
+  .log-line:nth-child(5){animation-delay:1.7s;}
+  .log-line:nth-child(6){animation-delay:2.1s;}
+
+  /* SECTION SHELL */
+  section{padding:80px 0; border-top:1px solid var(--line);}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:30px; margin-bottom:12px;}
+  .section-head p{color:var(--muted); font-size:15.5px;}
+
+  /* CAUSE CARDS */
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media(max-width:900px){ .grid3{grid-template-columns:1fr 1fr;} }
+  @media(max-width:600px){ .grid3{grid-template-columns:1fr;} }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:22px; transition:border-color 0.2s;
+  }
+  .card:hover{border-color:var(--blue-dim);}
+  .card .tagline{font-family:var(--mono); font-size:11px; color:var(--red); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.05em;}
+  .card h3{font-size:16px; margin-bottom:8px; font-weight:600; font-family:var(--body);}
+  .card p{font-size:14px; color:var(--muted);}
+
+  /* STEP LIST */
+  .steps{display:flex; flex-direction:column;}
+  .step{
+    display:grid; grid-template-columns:52px 1fr; gap:20px;
+    padding:24px 0; border-bottom:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:none;}
+  .step-num{
+    font-family:var(--mono); font-size:13px; color:var(--blue);
+    display:flex; align-items:flex-start; padding-top:2px;
+  }
+  .step-num span{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:8px; border:1px solid var(--blue-dim);
+    background:#2AABE211;
+  }
+  .step h3{font-size:16.5px; margin-bottom:6px; font-weight:600; font-family:var(--body);}
+  .step p{color:var(--muted); font-size:14.5px;}
+
+  /* TROUBLESHOOT TABLE */
+  .tbl{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .tbl th{
+    text-align:left; font-family:var(--mono); font-size:11.5px; text-transform:uppercase;
+    letter-spacing:0.05em; color:var(--muted); padding:10px 14px; border-bottom:1px solid var(--line);
+  }
+  .tbl td{padding:16px 14px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--text);}
+  .tbl td.problem{font-weight:600; width:26%;}
+  .tbl td.fix{color:var(--muted);}
+  .status-pill{
+    font-family:var(--mono); font-size:11px; padding:3px 9px; border-radius:20px; font-weight:600;
+    display:inline-block;
+  }
+  .status-pill.warn{background:#F0B42922; color:var(--amber);}
+  .status-pill.crit{background:#F0596B22; color:var(--red);}
+
+  /* TRADER SECTION */
+  .traderwrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start;
+  }
+  @media(max-width:900px){ .traderwrap{grid-template-columns:1fr;} }
+  .checklist{list-style:none;}
+  .checklist li{
+    display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:14.5px;
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .chk{
+    flex-shrink:0; width:20px; height:20px; border-radius:5px;
+    border:1px solid var(--green); color:var(--green);
+    display:flex; align-items:center; justify-content:center; font-size:12px; margin-top:2px;
+  }
+  .sidebox{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px;
+  }
+  .sidebox h3{font-family:var(--mono); font-size:12px; color:var(--blue); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:16px;}
+  .stat-row{display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); font-size:14px;}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row .k{color:var(--muted);}
+  .stat-row .v{font-family:var(--mono); color:var(--text); font-weight:600;}
+
+  /* ABOUT */
+  .about{display:grid; grid-template-columns:220px 1fr; gap:40px; align-items:start;}
+  @media(max-width:700px){ .about{grid-template-columns:1fr;} }
+  .avatar{
+    width:100%; aspect-ratio:1; border-radius:12px;
+    background:linear-gradient(160deg, var(--panel-2), var(--panel));
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-size:44px; font-weight:700; color:var(--blue);
+  }
+  .about p{color:var(--muted); margin-bottom:14px; font-size:15px;}
+
+  /* CTA / CONTACT */
+  .cta-panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:52px; text-align:center;
+  }
+  .cta-panel h2{font-size:28px; margin-bottom:12px;}
+  .cta-panel p{color:var(--muted); margin-bottom:28px; max-width:460px; margin-left:auto; margin-right:auto;}
+
+  footer{padding:40px 0; border-top:1px solid var(--line);}
+  .footwrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .footwrap .muted{font-size:13px;}
+  .foot-links{display:flex; gap:20px; font-size:13px; color:var(--muted);}
+
+  .note{
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    border-left:2px solid var(--blue-dim); padding:10px 14px; margin-top:14px;
+    background:#2AABE20A;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="mark">JG</span> JAMESGEORGE <span class="muted" style="font-weight:400;">ADS EXPERT</span></div>
+    <div class="navlinks">
+      <a href="#causes">Causes</a>
+      <a href="#fix">Fix Content</a>
+      <a href="#setup">Setup</a>
+      <a href="#resolve">Resolve</a>
+      <a href="#traders">For Traders</a>
+      <a href="#about">About</a>
+    </div>
+    <a class="navcta" href="#contact">Book audit</a>
+  </nav>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Telegram Ads Consultant</div>
+      <h1>Stop losing budget to <span class="hl">rejected</span> Telegram Ads.</h1>
+      <p class="lead">James George helps forex and crypto traders get their Telegram Ad campaigns approved, fix prohibited-content flags, and turn ad spend into real sales — without breaking Telegram's policy.</p>
+      <div class="btnrow">
+        <a href="#contact" class="btn btn-primary">Book a free audit</a>
+        <a href="#causes" class="btn btn-ghost">See how it works</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-head">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="terminal-title">ad_review.log</div>
+      </div>
+      <div class="terminal-body">
+        <div class="log-line"><span class="ts">10:42:01</span><span>Campaign submitted for review</span></div>
+        <div class="log-line"><span class="ts">10:42:03</span><span class="tag review">UNDER REVIEW</span></div>
+        <div class="log-line"><span class="ts">10:44:12</span><span class="tag rejected">REJECTED</span><span class="muted">— prohibited content: financial guarantee</span></div>
+        <div class="log-line"><span class="ts">10:44:15</span><span class="tag fixed">FIX APPLIED</span><span class="muted">ad copy + landing page revised</span></div>
+        <div class="log-line"><span class="ts">10:46:30</span><span>Resubmitted</span></div>
+        <div class="log-line"><span class="ts">10:48:02</span><span class="tag approved">APPROVED</span><span class="muted">campaign is live</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="causes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Diagnosis</div>
+      <h2>What causes Telegram Ads to get rejected</h2>
+      <p>Most rejections trace back to one of these six issues. Knowing which one you're dealing with is the first step to fixing it.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="tagline">Prohibited content</div>
+        <h3>Restricted or guarantee-style wording</h3>
+        <p>Phrases like "guaranteed profit," "risk-free," or "get rich quick" trigger automatic flags under Telegram's ad policy.</p>
+      </div>
+      <div class="card">
+        <div class="tagline">Landing page mismatch</div>
+        <h3>Ad and destination don't match</h3>
+        <p>The linked page, bot, or channel doesn't reflect what the ad promises, or is missing required disclosures.</p>
+      </div>
+      <div class="card">
+        <div class="tagline">Verification</div>
+        <h3>Unverified channel or bot</h3>
+        <p>Campaigns linked to channels that haven't completed Telegram's verification steps are held or rejected.</p>
+      </div>
+      <div class="card">
+        <div class="tagline">Targeting setup</div>
+        <h3>Incorrect audience or language settings</h3>
+        <p>Mismatched geo, language, or category targeting can flag a campaign as misconfigured or non-compliant.</p>
+      </div>
+      <div class="card">
+        <div class="tagline">Billing</div>
+        <h3>Payment or account issues</h3>
+        <p>Failed payments, currency mismatches, or account-level restrictions stall a campaign before review even starts.</p>
+      </div>
+      <div class="card">
+        <div class="tagline">Creative claims</div>
+        <h3>Misleading or exaggerated creative</h3>
+        <p>Screenshots of returns, fabricated urgency, or unverifiable claims are treated the same as prohibited content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fix">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Process</div>
+      <h2>How to fix prohibited content</h2>
+      <p>A structured path from a rejected ad to a compliant, resubmittable one.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num"><span>01</span></div>
+        <div><h3>Pinpoint the exact rejection reason</h3><p>Read Telegram's rejection notice carefully — it usually names the specific policy clause violated, not just "content issue."</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>02</span></div>
+        <div><h3>Strip out restricted language</h3><p>Remove or rephrase guarantee claims, superlatives, and anything implying certainty of financial outcome.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>03</span></div>
+        <div><h3>Add required risk disclosures</h3><p>Financial and trading offers typically need a visible risk disclaimer on both the ad and the landing page.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>04</span></div>
+        <div><h3>Align the landing page with the ad</h3><p>Make sure the bot, channel, or page the ad links to matches the claims and tone of the ad exactly.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>05</span></div>
+        <div><h3>Resubmit a clean version</h3><p>Submit the revised ad as a new version rather than repeatedly editing a rejected one, which can slow review times.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Checklist</div>
+      <h2>How to set up an ad to get approved</h2>
+      <p>Build it right the first time and skip the rejection cycle entirely.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num"><span>01</span></div>
+        <div><h3>Set up a verified account and channel</h3><p>Complete Telegram Ads account verification and confirm your destination channel or bot before creating a campaign.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>02</span></div>
+        <div><h3>Write compliant ad copy</h3><p>Lead with value and education rather than promises of returns — compliant copy converts just as well when it's specific.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>03</span></div>
+        <div><h3>Prepare a policy-safe landing destination</h3><p>Your bot or page should include clear terms, a risk disclaimer, and content that matches the ad exactly.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>04</span></div>
+        <div><h3>Target deliberately</h3><p>Match language, geography, and category settings to your actual audience rather than casting the widest possible net.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>05</span></div>
+        <div><h3>Start conservative on budget and CPM</h3><p>A modest starting bid with room to scale reduces the chance of being flagged for unusual account activity.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num"><span>06</span></div>
+        <div><h3>Submit and monitor</h3><p>Track review status closely for the first 24–48 hours so you can respond fast if something needs adjusting.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resolve">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Troubleshooting</div>
+      <h2>Resolving common Telegram Ads problems</h2>
+      <p>Quick reference for the issues that come up most often after launch.</p>
+    </div>
+    <table class="tbl">
+      <thead>
+        <tr><th>Problem</th><th>Likely cause</th><th>What to do</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="problem"><span class="status-pill warn">Stuck in review</span></td>
+          <td class="fix">Manual review queue, ambiguous claims, or edge-case content</td>
+          <td class="fix">Wait out the standard review window; avoid re-editing the same draft repeatedly, which can restart the queue.</td>
+        </tr>
+        <tr>
+          <td class="problem"><span class="status-pill crit">Repeated rejection</span></td>
+          <td class="fix">Same underlying policy issue not fully resolved</td>
+          <td class="fix">Compare the rejection reason word-for-word against the ad and landing page; fix the root cause, not just the visible symptom.</td>
+        </tr>
+        <tr>
+          <td class="problem"><span class="status-pill warn">Low impressions</span></td>
+          <td class="fix">CPM bid too low for the targeted audience</td>
+          <td class="fix">Incrementally raise the bid and narrow targeting until delivery stabilizes.</td>
+        </tr>
+        <tr>
+          <td class="problem"><span class="status-pill crit">Account suspended</span></td>
+          <td class="fix">Repeated policy violations or billing dispute</td>
+          <td class="fix">Address the flagged campaigns directly and contact Telegram Ads support with specifics rather than a general appeal.</td>
+        </tr>
+        <tr>
+          <td class="problem"><span class="status-pill warn">Payment declined</span></td>
+          <td class="fix">Currency mismatch or card restrictions</td>
+          <td class="fix">Confirm your billing currency matches your account region and that the payment method allows ad-platform charges.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="traders">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">For forex &amp; crypto traders</div>
+      <h2>Turning compliant ads into real sales</h2>
+      <p>Getting approved is step one. Here's what actually moves traders from click to customer.</p>
+    </div>
+    <div class="traderwrap">
+      <ul class="checklist">
+        <li><span class="chk">✓</span><div><strong>Lead with education, not promises.</strong><br><span class="muted">Free market insight or analysis builds trust faster than any return claim ever could.</span></div></li>
+        <li><span class="chk">✓</span><div><strong>Keep landing pages compliant end-to-end.</strong><br><span class="muted">Visible risk disclosures and transparent terms reduce both rejections and refund disputes.</span></div></li>
+        <li><span class="chk">✓</span><div><strong>Grow a value-first channel before selling.</strong><br><span class="muted">A channel with genuine free content converts paid traffic far better than a pure sales funnel.</span></div></li>
+        <li><span class="chk">✓</span><div><strong>Use a bot funnel for retargeting.</strong><br><span class="muted">Capture interested users into a bot sequence instead of relying on a single ad impression.</span></div></li>
+        <li><span class="chk">✓</span><div><strong>Show verifiable results, not screenshots alone.</strong><br><span class="muted">Third-party verified track records hold up better than self-reported numbers, both with users and with Telegram's reviewers.</span></div></li>
+        <li><span class="chk">✓</span><div><strong>A/B test compliant creative.</strong><br><span class="muted">Test angle, format, and CTA — never test around the policy line itself.</span></div></li>
+      </ul>
+      <div class="sidebox">
+        <h3>Why traders lose sales even when ads run</h3>
+        <div class="stat-row"><span class="k">No risk disclosure on offer</span><span class="v">Trust drop</span></div>
+        <div class="stat-row"><span class="k">Generic "signals" pitch</span><span class="v">Low CTR</span></div>
+        <div class="stat-row"><span class="k">No funnel after the click</span><span class="v">Lost lead</span></div>
+        <div class="stat-row"><span class="k">Unverifiable return claims</span><span class="v">Policy risk</span></div>
+        <div class="note">These are the four gaps James George audits first on every trader account.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>James George</h2>
+    </div>
+    <div class="about">
+      <div class="avatar">JG</div>
+      <div>
+        <p>James George works exclusively with Telegram Ads — specializing in getting rejected campaigns approved, fixing prohibited-content flags, and building compliant funnels for forex and crypto brands.</p>
+        <p>The approach is simple: fix the policy problem first, then optimize for conversion. Ads that stay approved outperform ads that get pulled after a week.</p>
+        <p class="note" style="margin-top:20px;">Add your own bio details, track record, and client results here before publishing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-panel">
+      <h2>Get your Telegram Ads approved</h2>
+      <p>Send over your rejected ad or campaign brief and get a straight answer on what's blocking approval — and how to fix it.</p>
+      <div class="btnrow" style="justify-content:center;">
+        <a href="https://t.me/" class="btn btn-primary">Message on Telegram</a>
+        <a href="mailto:hello@jamesgeorgeadsexpert.com" class="btn btn-ghost">Email instead</a>
+      </div>
+      <p class="note" style="display:inline-block; margin-top:24px; text-align:left;">Replace the Telegram and email links above with your real contact details before publishing.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footwrap">
+    <div class="muted">© 2026 JAMESGEORGE ADS EXPERT. All rights reserved.</div>
+    <div class="foot-links">
+      <a href="#causes">Causes</a>
+      <a href="#fix">Fix Content</a>
+      <a href="#setup">Setup</a>
+      <a href="#resolve">Resolve</a>
+      <a href="#traders">Traders</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+  </html>
